@@ -1,4 +1,5 @@
-import { Routes, Route } from "react-router";
+import { useLayoutEffect } from "react";
+import { Routes, Route, useLocation, useNavigationType } from "react-router";
 import "./App.css";
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -7,6 +8,14 @@ import Products from "./pages/Products";
 import Services from "./pages/Services";
 
 function App() {
+  const { key } = useLocation();
+  const navigationType = useNavigationType();
+
+  // POP is back/forward or reload, where the browser restores the position itself.
+  useLayoutEffect(() => {
+    if (navigationType !== "POP") window.scrollTo(0, 0);
+  }, [key, navigationType]);
+
   return (
     <>
       <Routes>

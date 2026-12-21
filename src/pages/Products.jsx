@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router";
 import Footer from "../components/layout/Footer";
@@ -9,12 +9,13 @@ import ProductShowcaseCarousel from "../components/section/product-section/Produ
 import products from "../data/products";
 import productsHero from "../assets/products.jpeg";
 
-const categories = ["ALL", "CUTTING", "FORMING", "PUNCHING", "FINISHING"];
+const categories = ["SEMUA", "CUTTING", "FORMING", "PUNCHING", "FINISHING"];
 
 const Products = () => {
-  const [selectedCategory, setSelectedCategory] = useState("ALL");
+  const [selectedCategory, setSelectedCategory] = useState("SEMUA");
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
+  const catalogRef = useRef(null);
   const [isMobile, setIsMobile] = useState(() =>
     window.matchMedia("(max-width: 639px)").matches,
   );
@@ -32,7 +33,7 @@ const Products = () => {
   }, []);
 
   const visibleProducts =
-    selectedCategory === "ALL"
+    selectedCategory === "SEMUA"
       ? products
       : products.filter((product) => product.category === selectedCategory);
   const productsPerPage = isMobile ? 3 : 6;
@@ -45,6 +46,11 @@ const Products = () => {
   const handleCategoryChange = (category) => {
     setSelectedCategory(category);
     setCurrentPage(1);
+  };
+
+  const handlePageChange = (page) => {
+    setCurrentPage(page);
+    catalogRef.current.scrollIntoView();
   };
 
   return (
@@ -82,7 +88,7 @@ const Products = () => {
             <div
               className="flex gap-2 overflow-x-auto pb-1"
               role="tablist"
-              aria-label="Product categories"
+              aria-label="Kategori produk"
             >
               {categories.map((category) => {
                 const isSelected = selectedCategory === category;
@@ -108,15 +114,18 @@ const Products = () => {
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl border-t border-[#6DB8D3]/40 bg-[#F5F7F9] px-6 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
+        <section
+          ref={catalogRef}
+          className="mx-auto max-w-7xl scroll-mt-10 border-t border-[#6DB8D3]/40 bg-[#F5F7F9] px-6 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24"
+        >
           <div className="mb-10 flex items-end justify-between gap-6 sm:mb-12">
             <div>
               <p className="text-sm font-medium text-gray-500">
                 Katalog Produk
               </p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight text-gray-950 sm:text-3xl">
-                {selectedCategory === "ALL"
-                  ? "All machinery"
+                {selectedCategory === "SEMUA"
+                  ? "Semua Mesin"
                   : selectedCategory}
               </h2>
             </div>
@@ -138,27 +147,27 @@ const Products = () => {
           {totalPages > 1 && (
             <nav
               className="mt-10 flex items-center justify-center gap-2"
-              aria-label="Product pages"
+              aria-label="Halaman produk"
             >
               <button
                 type="button"
-                onClick={() => setCurrentPage((page) => page - 1)}
+                onClick={() => handlePageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                aria-label="Previous page"
+                aria-label="Halaman sebelumnya"
                 className="rounded-lg border border-gray-200 p-2 text-gray-600 transition-colors hover:border-[#1F5C8C]/50 hover:text-[#1F5C8C] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ChevronLeft aria-hidden="true" size={20} />
               </button>
 
               <span className="px-3 text-sm text-gray-500" aria-live="polite">
-                Page {currentPage} of {totalPages}
+                Halaman {currentPage} dari {totalPages}
               </span>
 
               <button
                 type="button"
-                onClick={() => setCurrentPage((page) => page + 1)}
+                onClick={() => handlePageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                aria-label="Next page"
+                aria-label="Halaman berikutnya"
                 className="rounded-lg border border-gray-200 p-2 text-gray-600 transition-colors hover:border-[#1F5C8C]/50 hover:text-[#1F5C8C] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ChevronRight aria-hidden="true" size={20} />
