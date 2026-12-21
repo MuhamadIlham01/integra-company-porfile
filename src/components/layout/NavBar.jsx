@@ -36,12 +36,13 @@ const NavBar = () => {
       <div className="max-w-7xl flex flex-wrap items-center justify-between mx-auto p-4">
         <NavLink
           to="/"
+          onClick={() => setIsMenuOpen(false)}
           className="flex items-center gap-3 transition-transform duration-300 ease-out hover:scale-[1.03]"
         >
           <img
             src={logo}
             className="h-11 w-11 object-contain rounded-xl"
-            alt="Integra Mesin Global Logo"
+            alt="Logo Integra Mesin Global"
           />
           <div className="flex flex-col leading-none">
             <span
@@ -64,6 +65,7 @@ const NavBar = () => {
         <div className="flex md:order-2 space-x-3 md:space-x-0">
           <NavLink
             to="/contact"
+            onClick={() => setIsMenuOpen(false)}
             className="inline-flex h-10 items-center justify-center rounded-2xl bg-[#1F5C8C] px-3 text-sm font-medium leading-5 text-white shadow-[0_6px_16px_rgba(13,44,90,0.18)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#0D2C5A] hover:shadow-[0_12px_28px_rgba(13,44,90,0.28)] focus:outline-none focus:ring-4 focus:ring-blue-300 md:px-6"
             aria-label="Hubungi Kami"
             title="Hubungi Kami"
@@ -81,7 +83,7 @@ const NavBar = () => {
                 : "text-white hover:bg-white/10 focus:ring-white/40"
             }`}
             aria-expanded={isMenuOpen}
-            aria-label="Toggle menu"
+            aria-label={isMenuOpen ? "Tutup menu" : "Buka menu"}
           >
             <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
               <path
@@ -100,8 +102,8 @@ const NavBar = () => {
 
         <div
           className={`overflow-hidden transition-all duration-300 ease-in-out ${
-            isMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
-          } w-full md:order-1 md:block md:max-h-none md:w-auto md:opacity-100`}
+            isMenuOpen ? "max-h-96 opacity-100" : "invisible max-h-0 opacity-0"
+          } w-full md:order-1 md:visible md:block md:max-h-none md:w-auto md:opacity-100`}
           id="navbar-sticky"
         >
           <ul

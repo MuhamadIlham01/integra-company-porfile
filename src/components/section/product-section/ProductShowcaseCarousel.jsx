@@ -133,7 +133,7 @@ const ProductShowcaseCarousel = ({ products, onSelect }) => {
               type="button"
               onClick={() => moveCarousel(-1)}
               disabled={products.length < 2}
-              aria-label="Previous showcased product"
+              aria-label="Produk pilihan sebelumnya"
               className="rounded-full border border-[#A8B4BE]/50 bg-white p-2.5 text-[#0D2C5A] transition-colors hover:border-[#1F5C8C] hover:text-[#1F5C8C] focus:outline-none focus:ring-4 focus:ring-[#6DB8D3]/30 disabled:cursor-not-allowed disabled:opacity-35"
             >
               <ChevronLeft aria-hidden="true" size={20} />
@@ -142,7 +142,7 @@ const ProductShowcaseCarousel = ({ products, onSelect }) => {
               type="button"
               onClick={() => moveCarousel(1)}
               disabled={products.length < 2}
-              aria-label="Next showcased product"
+              aria-label="Produk pilihan berikutnya"
               className="rounded-full border border-[#A8B4BE]/50 bg-white p-2.5 text-[#0D2C5A] transition-colors hover:border-[#1F5C8C] hover:text-[#1F5C8C] focus:outline-none focus:ring-4 focus:ring-[#6DB8D3]/30 disabled:cursor-not-allowed disabled:opacity-35"
             >
               <ChevronRight aria-hidden="true" size={20} />
@@ -160,7 +160,7 @@ const ProductShowcaseCarousel = ({ products, onSelect }) => {
           onFocus={() => setIsPaused(true)}
           onBlur={() => setIsPaused(false)}
           role="region"
-          aria-label="Featured products"
+          aria-label="Produk pilihan"
           className="carousel-scrollbar-hidden -mx-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-[8%] py-6 outline-none focus-visible:ring-4 focus-visible:ring-[#6DB8D3]/30 sm:-mx-8 sm:px-[12.5%] lg:-mx-10 lg:px-0"
         >
           {loopedProducts.map((product, index) => (
@@ -182,7 +182,7 @@ const ProductShowcaseCarousel = ({ products, onSelect }) => {
             {String(products.length).padStart(2, "0")}
           </span>
           <span className="text-xs text-[#A8B4BE] sm:hidden">
-            Swipe to explore
+            Geser untuk melihat
           </span>
         </div>
       </div>

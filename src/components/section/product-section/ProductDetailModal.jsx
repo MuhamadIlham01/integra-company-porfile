@@ -53,7 +53,7 @@ const ProductDetailModal = ({ product, onClose }) => {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close product details"
+            aria-label="Tutup detail produk"
             className="rounded-full p-2 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus:ring-4 focus:ring-[#1F5C8C]/15"
           >
             <X aria-hidden="true" size={22} />
@@ -72,7 +72,7 @@ const ProductDetailModal = ({ product, onClose }) => {
               ) : (
                 <div className="flex flex-col items-center gap-3 text-gray-400">
                   <ImageOff aria-hidden="true" size={38} strokeWidth={1.2} />
-                  <span className="text-sm">Product image not available</span>
+                  <span className="text-sm">Gambar produk belum tersedia</span>
                 </div>
               )}
             </div>

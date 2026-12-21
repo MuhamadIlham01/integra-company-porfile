@@ -19,7 +19,7 @@ const ProductCard = ({ product, onSelect }) => {
         ) : (
           <div className="flex flex-col items-center gap-3 text-gray-400">
             <ImageOff aria-hidden="true" size={32} strokeWidth={1.3} />
-            <span className="text-xs tracking-wide">Image coming soon</span>
+            <span className="text-xs tracking-wide">Gambar segera hadir</span>
           </div>
         )}
       </div>
